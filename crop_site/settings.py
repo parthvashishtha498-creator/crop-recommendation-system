@@ -163,15 +163,14 @@ USE_TZ = True
 
 
 # Static files configuration
-
 STATIC_URL = "/static/"
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-# Only include this if the static folder actually exists
-# STATICFILES_DIRS = [BASE_DIR / "static"]
-
-# Cloudinary and static file storage
 STORAGES = {
     "default": {
         "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
@@ -183,6 +182,8 @@ STORAGES = {
 
 WHITENOISE_MANIFEST_STRICT = False
 
-# Media files
+# Compatibility for django-cloudinary-storage
+STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
+
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
