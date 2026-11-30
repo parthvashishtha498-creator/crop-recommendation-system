@@ -14,12 +14,13 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from . import views
 from django import views
 from django.contrib import admin
 from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
-from recommender.views import admin_login, home, signup, prediction, login_view, history, profile, logout_view, dashboard, users, change_password, edit_profile, user_details, terms_privacy
+from recommender.views import admin_login, home, signup, prediction, login_view, history, profile, logout_view, dashboard, users, change_password, edit_profile, user_details, terms_privacy , temporary_create_admin   
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -39,6 +40,7 @@ urlpatterns = [
     path("user/<int:user_id>/",user_details,name="user_details"),
     path("terms-privacy/", terms_privacy, name="terms_privacy"),
    # path("create-admin-secret-123/", create_admin, name="create_admin"),
+   path("temporary-admin-setup/", temporary_create_admin, name="temporary_create_admin"),
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL,
