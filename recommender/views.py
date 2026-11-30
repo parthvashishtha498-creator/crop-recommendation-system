@@ -454,72 +454,72 @@ def terms_privacy(request):
 from django.contrib.auth.models import User
 from django.http import HttpResponse
 
-import os
-import secrets
+# import os
+# import secrets
 
-from django.contrib.auth import get_user_model
-from django.http import HttpResponse
-from django.middleware.csrf import get_token
-from django.views.decorators.http import require_http_methods
+# from django.contrib.auth import get_user_model
+# from django.http import HttpResponse
+# from django.middleware.csrf import get_token
+# from django.views.decorators.http import require_http_methods
 
 
-@require_http_methods(["GET", "POST"])
-def temporary_create_admin(request):
-    expected_token = os.environ.get("ADMIN_SETUP_TOKEN")
-    supplied_token = (
-        request.GET.get("key")
-        if request.method == "GET"
-        else request.POST.get("key")
-    )
+# @require_http_methods(["GET", "POST"])
+# def temporary_create_admin(request):
+#     expected_token = os.environ.get("ADMIN_SETUP_TOKEN")
+#     supplied_token = (
+#         request.GET.get("key")
+#         if request.method == "GET"
+#         else request.POST.get("key")
+#     )
 
-    if (
-        not expected_token
-        or not supplied_token
-        or not secrets.compare_digest(expected_token, supplied_token)
-    ):
-        return HttpResponse("Not found", status=404)
+#     if (
+#         not expected_token
+#         or not supplied_token
+#         or not secrets.compare_digest(expected_token, supplied_token)
+#     ):
+#         return HttpResponse("Not found", status=404)
 
-    if request.method == "GET":
-        csrf_token = get_token(request)
-        return HttpResponse(f"""
-            <h2>Create / Reset Admin Account</h2>
-            <p>Click the button below to create your admin account.</p>
-            <form method="POST">
-                <input type="hidden" name="csrfmiddlewaretoken"
-                       value="{csrf_token}">
-                <input type="hidden" name="key" value="{supplied_token}">
-                <button type="submit">Create Admin Account</button>
-            </form>
-        """)
+#     if request.method == "GET":
+#         csrf_token = get_token(request)
+#         return HttpResponse(f"""
+#             <h2>Create / Reset Admin Account</h2>
+#             <p>Click the button below to create your admin account.</p>
+#             <form method="POST">
+#                 <input type="hidden" name="csrfmiddlewaretoken"
+#                        value="{csrf_token}">
+#                 <input type="hidden" name="key" value="{supplied_token}">
+#                 <button type="submit">Create Admin Account</button>
+#             </form>
+#         """)
 
-    username = os.environ.get("DJANGO_SUPERUSER_USERNAME")
-    email = os.environ.get("DJANGO_SUPERUSER_EMAIL")
-    password = os.environ.get("DJANGO_SUPERUSER_PASSWORD")
+#     username = os.environ.get("DJANGO_SUPERUSER_USERNAME")
+#     email = os.environ.get("DJANGO_SUPERUSER_EMAIL")
+#     password = os.environ.get("DJANGO_SUPERUSER_PASSWORD")
 
-    if not username or not email or not password:
-        return HttpResponse(
-            "Admin environment variables are missing.",
-            status=500
-        )
+#     if not username or not email or not password:
+#         return HttpResponse(
+#             "Admin environment variables are missing.",
+#             status=500
+#         )
 
-    User = get_user_model()
-    user, created = User.objects.get_or_create(
-        **{User.USERNAME_FIELD: username},
-        defaults={"email": email}
-    )
+#     User = get_user_model()
+#     user, created = User.objects.get_or_create(
+#         **{User.USERNAME_FIELD: username},
+#         defaults={"email": email}
+#     )
 
-    user.email = email
-    user.is_staff = True
-    user.is_superuser = True
-    user.is_active = True
-    user.set_password(password)
-    user.save()
+#     user.email = email
+#     user.is_staff = True
+#     user.is_superuser = True
+#     user.is_active = True
+#     user.set_password(password)
+#     user.save()
 
-    return HttpResponse(
-        "Admin account created successfully!"
-        if created
-        else "Existing account updated as admin successfully!"
-    )
+#     return HttpResponse(
+#         "Admin account created successfully!"
+#         if created
+#         else "Existing account updated as admin successfully!"
+# )
 # #def create_admin(request):
 #     if request.method == "GET":
 #         username = "Parth"
